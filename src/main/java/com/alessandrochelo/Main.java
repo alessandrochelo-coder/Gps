@@ -6,6 +6,10 @@ public class Main {
         ServerMQTT server = new ServerMQTT();
         server.startBroker();
 
+        Publisher publisher = new Publisher();
+        publisher.startPublisher();
+
+        publisher.stopPublisher();
         server.stopBroker();
     }
 }

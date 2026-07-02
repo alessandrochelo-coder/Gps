@@ -11,6 +11,7 @@ import java.util.Scanner;
 public class Publisher {
     
 MqttClient clientP;
+DatiGPS datiGPS = new DatiGPS();
 
     public Publisher()
     {
@@ -35,10 +36,24 @@ MqttClient clientP;
             System.out.println("PUB Client connesso al broker");
             System.out.println("PUBClient è connesso: " + clientP.isConnected());
             
+            datiGPS.riceviDatiGPS();
+
         }catch(Exception e)
         {
             e.printStackTrace();
         }
+    }
+
+    public void stopPublisher()
+    {
+        try{
+            clientP.disconnect();
+            clientP.close();
+            System.out.println("PUBSClient disconnesso");
+            }catch(Exception e)
+            {
+                e.printStackTrace();
+            }
     }
     
 }
