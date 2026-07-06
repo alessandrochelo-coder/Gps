@@ -8,10 +8,11 @@ import org.eclipse.paho.client.mqttv3.persist.MemoryPersistence;
 import org.eclipse.paho.client.mqttv3.IMqttDeliveryToken;
 import java.util.Scanner;
 
-public class Publisher {
+public class Publisher  {
     
 MqttClient clientP;
 DatiGPS datiGPS = new DatiGPS();
+boolean running = false;
 
     public Publisher()
     {
@@ -20,7 +21,7 @@ DatiGPS datiGPS = new DatiGPS();
 
     public void startPublisher()
     {
-        try
+         try
         {
             clientP = new MqttClient(
                     "tcp://localhost:1883", // URI
@@ -36,8 +37,14 @@ DatiGPS datiGPS = new DatiGPS();
             System.out.println("PUB Client connesso al broker");
             System.out.println("PUBClient è connesso: " + clientP.isConnected());
             
-            datiGPS.riceviDatiGPS();
-
+            // Test la conversione NMEA con dati di esempio
+            datiGPS.testConversioneNMEA();
+            
+            // Avvia la lettura GPS in un thread separato
+            running = true;
+            Thread gpsThread = new Thread(() -> datiGPS.riceviDatiGPS());
+            gpsThread.setDaemon(true);
+            gpsThread.start();
         }catch(Exception e)
         {
             e.printStackTrace();
@@ -55,5 +62,7 @@ DatiGPS datiGPS = new DatiGPS();
                 e.printStackTrace();
             }
     }
+
+    
     
 }

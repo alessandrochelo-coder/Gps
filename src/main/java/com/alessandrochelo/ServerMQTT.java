@@ -8,7 +8,7 @@ import io.moquette.broker.config.MemoryConfig;
 
 public class ServerMQTT {
 
-    Server broker = new Server();
+    Server broker = new Server(); 
 
     public ServerMQTT()
     {
